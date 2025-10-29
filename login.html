@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        form { max-width: 300px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { background: #2196F3; color: white; padding: 10px; border: none; cursor: pointer; width: 100%; }
+        button:hover { background: #0b7dda; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <form id="loginForm" action="login.php" method="POST" onsubmit="return validarLogin()">
+        <h2>Login</h2>
+        <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" id="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Iniciar Sesión</button>
+        <p><a href="register.html">¿No tienes cuenta? Regístrate</a></p>
+        <div id="error" class="error"></div>
+    </form>
+
+    <script>
+        function validarLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error');
+
+            if (!email.includes('@')) {
+                errorDiv.textContent = 'Correo inválido.';
+                return false;
+            }
+            if (password.length < 6) {
+                errorDiv.textContent = 'Contraseña incorrecta o muy corta.';
+                return false;
+            }
+            errorDiv.textContent = '';
+            return true;
+        }
+    </script>
+</body>
+</html>
